@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class IncrustarRAM : MonoBehaviour
 {
-    [SerializeField] Transform socket;         // Posición exacta donde se incrusta
-    [SerializeField] float distanciaMaxima = 0.5f; // Distancia de activación
+    [SerializeField] Transform socket;         
+    [SerializeField] float distanciaMaxima = 0.5f; 
     [SerializeField] bool estaIncrustada = false;
     
 
@@ -19,13 +19,12 @@ public class IncrustarRAM : MonoBehaviour
             transform.rotation = socket.rotation;
             estaIncrustada = true;
 
-            // Opcional: desactivar scripts de movimiento
             if (TryGetComponent<TouchControler>(out var control))
             {
                 control.enabled = false;
             }
 
-            // Opcional: activar sonido o efecto visual
+           
             Debug.Log("RAM incrustada correctamente.");
         }
     }

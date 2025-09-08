@@ -16,17 +16,14 @@ public class Stok : MonoBehaviour
 
             if (rb != null)
             {
-                // Quitar la física para que no se mueva más
                 rb.isKinematic = true;
                 rb.velocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
 
-            // Posicionar y rotar en el punto exacto
             other.transform.position = puntoIncrustacion.position;
             other.transform.rotation = puntoIncrustacion.rotation;
 
-            // Desactivar el script de movimiento para que no lo siga moviendo
             if (controller != null)
             {
                 controller.enabled = false;
